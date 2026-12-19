@@ -1,5 +1,5 @@
 {
-    "name": "ibexa/jms-translation-bundle",
+    "name": "se7enxweb/jms-translation-bundle",
     "type": "symfony-bundle",
     "description": "Puts the Symfony Translation Component on steroids",
     "keywords": [
@@ -75,5 +75,9 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "phpstan": "phpstan analyse -c phpstan.neon"
+    },
+    "replace": {
+        "ibexa/jms-translation-bundle": "self.version",
+        "jms/translation-bundle": "self.version"
     }
 }
