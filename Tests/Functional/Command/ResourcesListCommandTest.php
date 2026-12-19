@@ -31,13 +31,15 @@ final class ResourcesListCommandTest extends BaseCommandTestCase
             'jms:translation:list-resources',
         ]);
 
-        $expectedOutput =
-            'Directories list :' . "\n"
-           . '    - %kernel.project_dir%/Fixture/TestBundle/Resources/translations' . "\n"
-           . 'done!' . "\n";
-
         $this->getApp()->run($input, $output = new Output());
-        $this->assertEquals($expectedOutput, $output->getContent());
+
+        // Symfony 8 registers component bundles (validation, ...) by itself and their
+        // translation directories are listed as well, so only the fixture entry is asserted.
+        $content = $output->getContent();
+        $this->assertStringStartsWith('Directories list :' . "\n", $content);
+        $fixtureDir = '    - %kernel.project_dir%/Fixture/TestBundle/Resources/translations';
+        $this->assertStringContainsString("\n" . $fixtureDir . "\n", $content);
+        $this->assertStringEndsWith("\n" . 'done!' . "\n", $content);
     }
 
     public function testListFiles(): void
@@ -48,12 +50,12 @@ final class ResourcesListCommandTest extends BaseCommandTestCase
             '--files',
         ]);
 
-        $expectedOutput =
-            'Resources list :' . "\n"
-            . '    - %kernel.project_dir%/Fixture/TestBundle/Resources/translations/messages.en.php' . "\n"
-            . 'done!' . "\n";
-
         $this->getApp()->run($input, $output = new Output());
-        $this->assertEquals($expectedOutput, $output->getContent());
+
+        $content = $output->getContent();
+        $this->assertStringStartsWith('Resources list :' . "\n", $content);
+        $fixtureFile = '    - %kernel.project_dir%/Fixture/TestBundle/Resources/translations/messages.en.php';
+        $this->assertStringContainsString("\n" . $fixtureFile . "\n", $content);
+        $this->assertStringEndsWith("\n" . 'done!' . "\n", $content);
     }
 }
