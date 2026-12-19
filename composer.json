@@ -66,5 +66,7 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "phpstan": "phpstan analyse -c phpstan.neon"
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
