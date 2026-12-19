@@ -36,6 +36,7 @@
         "doctrine/annotations": "^1.11",
         "doctrine/coding-standard": "^9.0",
         "matthiasnoback/symfony-dependency-injection-test": "^6.0",
+        "monolog/monolog": "^3.0",
         "nyholm/nsa": "^1.0.1",
         "phpstan/phpstan": "^2.0",
         "phpunit/phpunit": "^11.5",
