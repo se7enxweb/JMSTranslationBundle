@@ -7,7 +7,7 @@
 - Composer package `se7enxweb/jms-translation-bundle`. It replaces `ibexa/jms-translation-bundle`, so every package that requires the upstream name installs
   this fork instead.
 - It requires 7x packages (`se7enxweb/*`) only, never the upstream `ibexa/*` names.
-- Symfony comes from [7x Synergy](https://github.com/se7enxweb/synergy) `~7.4.28`, the 7x continuation of Symfony.
+- Symfony comes from [7x Synergy](https://github.com/se7enxweb/synergy) `~7.4.29`, the 7x continuation of Symfony.
 - PHP >=8.1 <8.8.
 - Versions continue upstream's numbering with a fourth position: upstream 2.6.2 is followed by 2.6.2.1,
   2.6.2.2 and so on, so a 7x release always sorts above the upstream release it replaces.
