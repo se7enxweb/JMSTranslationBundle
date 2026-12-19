@@ -67,6 +67,7 @@ jobs:
         php:
           - '8.3'
           - '8.4'
+          - '8.6'
 
     steps:
       - uses: actions/checkout@v7
@@ -83,17 +84,19 @@ jobs:
           coverage: "none"
           tools: 'flex'
 
-      - name: Install Composer dependencies
-        uses: ibexa/gh-workflows/actions/composer-install@main
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          gh-client-id: ${{ secrets.AUTOMATION_CLIENT_ID }}
-          gh-client-secret: ${{ secrets.AUTOMATION_CLIENT_SECRET }}
-          satis-network-key: ${{ secrets.SATIS_NETWORK_KEY }}
-          satis-network-token: ${{ secrets.SATIS_NETWORK_TOKEN }}
-          composer-options: "--prefer-dist --no-progress --no-suggest"
-        env:
-          COMPOSER_FUND: '0'
-          SYMFONY_REQUIRE: '^7.2'
+            php-version: ${{ matrix.php }}
+            coverage: none
+            extensions: pdo_sqlite, gd
+            ini-values: memory_limit=-1
+            tools: composer:v2, cs2pr
+
+      - name: Composer update (default security blocking)
+        run: |
+            export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
+            composer update --no-progress --no-interaction --no-progress
 
       - name: Run PHPStan analysis
         run: composer run-script phpstan
